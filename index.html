@@ -1,12 +1,11 @@
+
+
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>○○中学校同窓会</title>
-
+    <title>2027 同窓会</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,167 +13,145 @@
 
     <!-- ヘッダー -->
     <header>
-        <div class="header-inner">
-            <h1>○○中学校同窓会</h1>
-
-            <!-- ナビゲーションメニュー -->
-            <nav>
-                <a href="#date">① 開催日時</a>
-                <a href="#schedule">② タイムスケジュール</a>
-                <a href="#menu">③ メニュー</a>
-            </nav>
-        </div>
+        <h1>○○中学校 同窓会</h1>
+        <nav>
+            <a href="#date">開催情報</a>
+            <a href="#schedule">当日の流れ</a>
+            <a href="#menu">料理・飲み物</a>
+            <a href="#memory">思い出の写真</a>
+        </nav>
     </header>
 
-
     <!-- メインビジュアル -->
+    <section class="hero">
+
+        <!-- メイン写真を入れる場所
+        <img src="ここに画像のURLを入力" alt="同窓会の写真">
+        -->
+
+        <div class="hero-text">
+            <p>久しぶりに、あの頃の仲間と。</p>
+            <h2>REUNION 2027</h2>
+            <p>2027年 同窓会</p>
+        </div>
+    </section>
+
     <main>
 
-        <section class="hero">
-            <p class="hero-subtitle">REUNION 2027</p>
-
-            <h2>○○中学校 同窓会</h2>
-
+        <!-- あいさつ -->
+        <section class="section">
+            <h2>Welcome</h2>
             <p>
-                懐かしい仲間と、もう一度。<br>
-                久しぶりにみんなで集まりましょう！
+                久しぶりにみんなで集まり、懐かしい時間を過ごしましょう。
+                当日はぜひ楽しんでください！
             </p>
         </section>
 
+        <!-- 開催情報 -->
+        <section id="date" class="section">
+            <h2>開催情報</h2>
 
-        <!-- ① 開催日時 -->
-        <section id="date" class="content-section">
-
-            <h2>① 開催日時</h2>
-
-            <div class="info-box">
-
-                <p>
-                    <span>開催日</span>
-                    ○○年○月○日（○）
-                </p>
-
-                <p>
-                    <span>受付時間</span>
-                    ○○時○○分～
-                </p>
-
-                <p>
-                    <span>開始時間</span>
-                    ○○時○○分～
-                </p>
-
-                <p>
-                    <span>開催場所</span>
-                    ○○ホテル・○○会場
-                </p>
-
-                <p>
-                    <span>会費</span>
-                    ○○円
-                </p>
-
-                <p>
-                    <span>住所</span>
-                    ○○県○○市○○町○丁目
-                </p>
-
+            <div class="info">
+                <p><strong>日時：</strong>2027年○月○日（○）</p>
+                <p><strong>時間：</strong>○○:○○ ～ ○○:○○</p>
+                <p><strong>会場：</strong>○○○○</p>
+                <p><strong>住所：</strong>○○○○</p>
+                <p><strong>会費：</strong>○○○○円</p>
             </div>
 
+            <!-- 会場の写真を入れる場所
+            <img src="ここに画像のURLを入力" alt="会場の写真">
+            -->
         </section>
 
+        <!-- 当日の流れ -->
+        <section id="schedule" class="section">
+            <h2>当日の流れ</h2>
 
-        <!-- ② タイムスケジュール -->
-        <section id="schedule" class="content-section">
-
-            <h2>② タイムスケジュール</h2>
-
-            <div class="schedule-box">
-
-                <div class="schedule-item">
-                    <span class="time">○○:○○</span>
-                    <p>受付開始</p>
-                </div>
-
-                <div class="schedule-item">
-                    <span class="time">○○:○○</span>
-                    <p>開会の挨拶</p>
-                </div>
-
-                <div class="schedule-item">
-                    <span class="time">○○:○○</span>
-                    <p>乾杯・食事開始</p>
-                </div>
-
-                <div class="schedule-item">
-                    <span class="time">○○:○○</span>
-                    <p>歓談・イベント</p>
-                </div>
-
-                <div class="schedule-item">
-                    <span class="time">○○:○○</span>
-                    <p>集合写真撮影</p>
-                </div>
-
-                <div class="schedule-item">
-                    <span class="time">○○:○○</span>
-                    <p>閉会の挨拶</p>
-                </div>
-
+            <div class="timeline">
+                <p><span>15:30</span> 受付開始</p>
+                <p><span>16:00</span> 開宴</p>
+                <p><span>16:10</span> 開会のあいさつ</p>
+                <p><span>16:30</span> 歓談・食事</p>
+                <p><span>17:30</span> 写真撮影</p>
+                <p><span>18:00</span> 閉会</p>
             </div>
-
         </section>
 
+        <!-- 料理・飲み物 -->
+        <section id="menu" class="section">
+            <h2>料理・飲み物</h2>
 
-        <!-- ③ メニュー -->
-        <section id="menu" class="content-section">
+            <div class="photo-grid">
 
-            <h2>③ メニュー</h2>
+                <div class="photo-card">
+                    <!-- 料理の写真を入れる場所
+                    <img src="ここに画像のURLを入力" alt="料理">
+                    -->
+                    <h3>料理</h3>
+                    <p>当日の料理について</p>
+                </div>
 
-            <div class="info-box">
-
-                <p>
-                    <span>料理</span>
-                    ○○コース料理
-                </p>
-
-                <p>
-                    <span>ドリンク</span>
-                    ○○・○○・○○
-                </p>
-
-                <p>
-                    <span>その他</span>
-                    ○○
-                </p>
+                <div class="photo-card">
+                    <!-- 飲み物の写真を入れる場所
+                    <img src="ここに画像のURLを入力" alt="飲み物">
+                    -->
+                    <h3>飲み物</h3>
+                    <p>当日の飲み物について</p>
+                </div>
 
             </div>
-
         </section>
 
+        <!-- 思い出の写真 -->
+        <section id="memory" class="section">
+            <h2>思い出の写真</h2>
+            <p>懐かしい写真を掲載していきます。</p>
 
-        <!-- 注意事項 -->
-        <section class="content-section">
+            <div class="gallery">
 
-            <h2>注意事項</h2>
+                <!-- 写真1
+                <img src="ここに画像のURLを入力" alt="思い出の写真1">
+                -->
 
-            <div class="notice-box">
-                <p>・当日は時間に余裕をもってお越しください。</p>
-                <p>・貴重品の管理は各自でお願いいたします。</p>
-                <p>・その他の連絡事項：○○</p>
+                <!-- 写真2
+                <img src="ここに画像のURLを入力" alt="思い出の写真2">
+                -->
+
+                <!-- 写真3
+                <img src="ここに画像のURLを入力" alt="思い出の写真3">
+                -->
+
+                <!-- 写真4
+                <img src="ここに画像のURLを入力" alt="思い出の写真4">
+                -->
+
+                <!-- 写真5
+                <img src="ここに画像のURLを入力" alt="思い出の写真5">
+                -->
+
+                <!-- 写真6
+                <img src="ここに画像のURLを入力" alt="思い出の写真6">
+                -->
+
             </div>
+        </section>
 
+        <!-- お知らせ -->
+        <section class="section">
+            <h2>お知らせ</h2>
+            <ul>
+                <li>当日は時間に余裕をもってお越しください。</li>
+                <li>忘れ物のないようご注意ください。</li>
+                <li>写真撮影を予定しています。</li>
+            </ul>
         </section>
 
     </main>
 
-
     <!-- フッター -->
     <footer>
-        <p>○○中学校同窓会</p>
-        <p class="copyright">
-            © 2027 ○○中学校同窓会
-        </p>
+        <p>2027 同窓会</p>
     </footer>
 
 </body>
