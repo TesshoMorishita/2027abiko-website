@@ -1,249 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
 
-/* 全体の設定 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 110px;
-}
+    <title>○○中学校同窓会</title>
 
-body {
-    font-family: "Yu Gothic", "Meiryo", sans-serif;
-    background-color: #f4f6f8;
-    color: #333;
-    line-height: 1.8;
-}
+    <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
 
-/* ヘッダー */
-header {
-    background-color: #243b53;
-    color: white;
-    padding: 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+    <!-- ヘッダー -->
+    <header>
+        <div class="header-inner">
+            <h1>○○中学校同窓会</h1>
 
-.header-inner {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-header h1 {
-    font-size: 24px;
-}
+            <!-- ナビゲーションメニュー -->
+            <nav>
+                <a href="#date">① 開催日時</a>
+                <a href="#schedule">② タイムスケジュール</a>
+                <a href="#menu">③ メニュー</a>
+            </nav>
+        </div>
+    </header>
 
 
-/* ナビゲーション */
-nav {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
+    <!-- メインビジュアル -->
+    <main>
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
-}
+        <section class="hero">
+            <p class="hero-subtitle">REUNION 2027</p>
 
-nav a:hover {
-    color: #b9d7f0;
-}
+            <h2>○○中学校 同窓会</h2>
+
+            <p>
+                懐かしい仲間と、もう一度。<br>
+                久しぶりにみんなで集まりましょう！
+            </p>
+        </section>
 
 
-/* メインビジュアル */
-.hero {
-    background-color: #dce6ef;
-    text-align: center;
-    padding: 75px 20px;
-}
+        <!-- ① 開催日時 -->
+        <section id="date" class="content-section">
 
-.hero-subtitle {
-    color: #52677b;
-    font-size: 14px;
-    letter-spacing: 4px;
-    margin-bottom: 10px;
-}
+            <h2>① 開催日時</h2>
 
-.hero h2 {
-    color: #243b53;
-    font-size: 36px;
-    margin-bottom: 15px;
-}
+            <div class="info-box">
 
-.hero p {
-    color: #52677b;
-}
+                <p>
+                    <span>開催日</span>
+                    ○○年○月○日（○）
+                </p>
 
+                <p>
+                    <span>受付時間</span>
+                    ○○時○○分～
+                </p>
 
-/* 各セクション */
-.content-section {
-    max-width: 850px;
-    margin: 50px auto;
-    padding: 0 20px;
-}
+                <p>
+                    <span>開始時間</span>
+                    ○○時○○分～
+                </p>
 
-.content-section h2 {
-    color: #243b53;
-    font-size: 24px;
-    border-left: 5px solid #52677b;
-    padding-left: 15px;
-    margin-bottom: 25px;
-}
+                <p>
+                    <span>開催場所</span>
+                    ○○ホテル・○○会場
+                </p>
 
+                <p>
+                    <span>会費</span>
+                    ○○円
+                </p>
 
-/* 情報表示ボックス */
-.info-box {
-    background-color: white;
-    border-radius: 10px;
-    padding: 25px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
+                <p>
+                    <span>住所</span>
+                    ○○県○○市○○町○丁目
+                </p>
 
-.info-box p {
-    padding: 12px 0;
-    border-bottom: 1px solid #e5e5e5;
-}
+            </div>
 
-.info-box p:last-child {
-    border-bottom: none;
-}
-
-.info-box span {
-    display: inline-block;
-    width: 120px;
-    font-weight: bold;
-    color: #52677b;
-}
+        </section>
 
 
-/* タイムスケジュール */
-.schedule-box {
-    background-color: white;
-    border-radius: 10px;
-    padding: 25px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
+        <!-- ② タイムスケジュール -->
+        <section id="schedule" class="content-section">
 
-.schedule-item {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    padding: 15px 0;
-    border-bottom: 1px solid #e5e5e5;
-}
+            <h2>② タイムスケジュール</h2>
 
-.schedule-item:last-child {
-    border-bottom: none;
-}
+            <div class="schedule-box">
 
-.time {
-    color: #52677b;
-    font-weight: bold;
-    min-width: 100px;
-}
+                <div class="schedule-item">
+                    <span class="time">○○:○○</span>
+                    <p>受付開始</p>
+                </div>
 
+                <div class="schedule-item">
+                    <span class="time">○○:○○</span>
+                    <p>開会の挨拶</p>
+                </div>
 
-/* 注意事項 */
-.notice-box {
-    background-color: #fff;
-    border-radius: 10px;
-    padding: 25px;
-}
+                <div class="schedule-item">
+                    <span class="time">○○:○○</span>
+                    <p>乾杯・食事開始</p>
+                </div>
 
-.notice-box p {
-    margin-bottom: 8px;
-}
+                <div class="schedule-item">
+                    <span class="time">○○:○○</span>
+                    <p>歓談・イベント</p>
+                </div>
 
+                <div class="schedule-item">
+                    <span class="time">○○:○○</span>
+                    <p>集合写真撮影</p>
+                </div>
 
-/* フッター */
-footer {
-    background-color: #243b53;
-    color: white;
-    text-align: center;
-    padding: 30px 20px;
-    margin-top: 70px;
-}
+                <div class="schedule-item">
+                    <span class="time">○○:○○</span>
+                    <p>閉会の挨拶</p>
+                </div>
 
-.copyright {
-    font-size: 12px;
-    color: #c5d1dc;
-    margin-top: 8px;
-}
+            </div>
+
+        </section>
 
 
-/* スマートフォン対応 */
-@media screen and (max-width: 600px) {
+        <!-- ③ メニュー -->
+        <section id="menu" class="content-section">
 
-    header {
-        padding: 15px;
-    }
+            <h2>③ メニュー</h2>
 
-    .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+            <div class="info-box">
 
-    header h1 {
-        font-size: 21px;
-    }
+                <p>
+                    <span>料理</span>
+                    ○○コース料理
+                </p>
 
-    nav {
-        gap: 12px;
-    }
+                <p>
+                    <span>ドリンク</span>
+                    ○○・○○・○○
+                </p>
 
-    nav a {
-        font-size: 12px;
-    }
+                <p>
+                    <span>その他</span>
+                    ○○
+                </p>
 
-    .hero {
-        padding: 55px 15px;
-    }
+            </div>
 
-    .hero h2 {
-        font-size: 27px;
-    }
+        </section>
 
-    .content-section {
-        margin: 35px auto;
-    }
 
-    .content-section h2 {
-        font-size: 21px;
-    }
+        <!-- 注意事項 -->
+        <section class="content-section">
 
-    .info-box {
-        padding: 18px;
-    }
+            <h2>注意事項</h2>
 
-    .info-box span {
-        display: block;
-        width: auto;
-    }
+            <div class="notice-box">
+                <p>・当日は時間に余裕をもってお越しください。</p>
+                <p>・貴重品の管理は各自でお願いいたします。</p>
+                <p>・その他の連絡事項：○○</p>
+            </div>
 
-    .schedule-box {
-        padding: 18px;
-    }
+        </section>
 
-    .schedule-item {
-        gap: 15px;
-    }
+    </main>
 
-    .time {
-        min-width: 85px;
-        font-size: 14px;
-    }
 
-}
+    <!-- フッター -->
+    <footer>
+        <p>○○中学校同窓会</p>
+        <p class="copyright">
+            © 2027 ○○中学校同窓会
+        </p>
+    </footer>
+
+</body>
+</html>
