@@ -182,3 +182,13 @@ footer {
     border-radius: 8px;
     display: block;
 }
+
+/* 開催情報の会場写真 */
+#date > img {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 8px;
+}
