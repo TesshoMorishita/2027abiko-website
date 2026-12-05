@@ -174,3 +174,11 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* 料理・飲み物の画像設定 */
+.photo-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
