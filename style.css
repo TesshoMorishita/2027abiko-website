@@ -192,3 +192,11 @@ footer {
     margin: 20px auto;
     border-radius: 8px;
 }
+
+/* 料理・飲み物の文字を明朝体にする */
+.menu-text {
+    font-family: "Noto Serif JP", serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
