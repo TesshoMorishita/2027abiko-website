@@ -230,7 +230,7 @@ body.intro-active {
 .intro-background {
     position: absolute;
     inset: -30px;
-    background-image: url("347608_25-2_abiko.jpg");
+    background-image: url("Gemini_Generated_Image_a556443940e97073.jpeg");
     background-position: center;
     background-size: cover;
     filter: blur(20px) brightness(0.55);
@@ -241,7 +241,7 @@ body.intro-active {
 .intro-image {
     position: absolute;
     inset: 0;
-    background-image: url("347608_25-2_abiko.jpg");
+    background-image: url("Gemini_Generated_Image_a556443940e97073.jpeg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
