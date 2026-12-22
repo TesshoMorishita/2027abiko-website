@@ -4,34 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2027 同窓会 | 我孫子中学校</title>
+    <title>2027 同窓会</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body class="intro-active">
 
     <!-- オープニングアニメーション -->
     <div class="intro-screen" id="intro">
-
-        <!-- 背景画像 -->
         <div class="intro-background"></div>
-
-        <!-- メイン画像 -->
         <div class="intro-image"></div>
 
-        <!-- 文字 -->
         <div class="intro-text">
             <p class="intro-subtitle">ABIKO JUNIOR HIGH SCHOOL</p>
-
             <h1>REUNION</h1>
-
             <p class="intro-year">2027</p>
-
             <div class="intro-line"></div>
-
-            <p class="intro-school">
-                我孫子中学校 同窓会
-            </p>
+            <p class="intro-school">我孫子中学校 同窓会</p>
         </div>
 
         <div class="intro-bottom">
@@ -39,199 +31,227 @@
         </div>
     </div>
 
-
-    <!-- 通常のWebサイト -->
-
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="#" class="logo">我孫子中学校 同窓会</a>
-
-            <nav>
-                <a href="#date">開催情報</a>
-                <a href="#schedule">当日の流れ</a>
-                <a href="#menu">料理・飲み物</a>
-                <a href="#memory">写真共有</a>
-            </nav>
-        </div>
+    <!-- ヘッダー -->
+    <header>
+        <h1>我孫子中学校 同窓会</h1>
+        <nav>
+            <a href="#date">開催情報</a>
+            <a href="#schedule">当日の流れ</a>
+            <a href="#menu">料理・飲み物</a>
+            <a href="#memory">写真共有サイト</a>
+        </nav>
     </header>
 
+    <!-- メインビジュアル -->
+    <section class="hero">
+
+        <img src="347608_25-2_abiko.jpg" alt="同窓会の写真">
+
+        <div class="hero-text">
+            <p>我孫子中学校</p>
+            <h2>REUNION 2027</h2>
+            <p>2027年 同窓会</p>
+        </div>
+    </section>
 
     <main>
 
-        <!-- メインビジュアル -->
-        <section class="hero">
-            <div class="hero-image"></div>
-
-            <div class="hero-content">
-                <p class="hero-subtitle">ABIKO JUNIOR HIGH SCHOOL</p>
-                <h1>REUNION 2027</h1>
-                <p>我孫子中学校 同窓会</p>
-            </div>
-        </section>
-
-
-        <!-- はじめに -->
-        <section class="welcome section">
-            <p class="section-label">WELCOME</p>
-            <h2>懐かしい仲間と、もう一度。</h2>
-
+        <!-- あいさつ -->
+        <section class="section">
+            <h2>Welcome</h2>
             <p>
-                久しぶりに懐かしい仲間と集まり、
-                思い出を振り返りながら楽しい時間を過ごしましょう。
+                我孫子中学校同窓会にお越しいただきありがとうございます！久々の友人やクラスメイト達と楽しい時間をお過ごしください！
             </p>
         </section>
-
 
         <!-- 開催情報 -->
-        <section id="date" class="section info-section">
-            <p class="section-label">INFORMATION</p>
+        <section id="date" class="section">
             <h2>開催情報</h2>
-
-            <div class="info-card">
-                <div class="info-item">
-                    <span>DATE</span>
-                    <p>2027年1月10日（日）</p>
-                </div>
-
-                <div class="info-item">
-                    <span>TIME</span>
-                    <p>17:30 ～ 19:30</p>
-                </div>
-
-                <div class="info-item">
-                    <span>PLACE</span>
-                    <p>アートグレイス・ウェディングコースト</p>
-                    <p class="small-text">
-                        千葉県浦安市明海5-8-2
-                    </p>
-                </div>
+            <div class="info">
+                <p><strong>日時：</strong>2027年1月10日（日）</p>
+                <p><strong>時間：</strong>17:30 ～ 19:30</p>
+                <p><strong>会場：</strong>アートグレイス・ウェディングコースト</p>
+                <p><strong>住所：</strong>千葉県浦安市明海5-8-2</p>
             </div>
-        </section>
 
+            <img src="165666_0.jpg" alt="会場の写真">
+            <img src="165665_0.jpg" alt="会場の写真">
+
+        </section>
 
         <!-- 当日の流れ -->
-        <section id="schedule" class="section schedule-section">
-            <p class="section-label">SCHEDULE</p>
+        <section id="schedule" class="section">
             <h2>当日の流れ</h2>
 
-            <div class="schedule-list">
-                <div class="schedule-item">
-                    <span class="schedule-time">17:30</span>
-                    <div>
-                        <h3>同窓会スタート</h3>
-                        <p>懐かしい仲間との再会を楽しみましょう。</p>
-                    </div>
-                </div>
-
-                <div class="schedule-item">
-                    <span class="schedule-time">19:30</span>
-                    <div>
-                        <h3>お開き</h3>
-                        <p>楽しい時間をありがとうございました。</p>
-                    </div>
-                </div>
+            <div class="timeline">
+                <p><span>17:00</span> 受付開始</p>
+                <p><span>17:30</span> 開宴</p>
+                <p><span>17:40</span> 先生方のあいさつ</p>
+                <p><span>18:10</span> ビンゴ</p>
+                <p><span>19:10</span> 閉演</p>
+                <p><span>19:15</span> 写真撮影</p>
+                <p><span>19:30</span> 完全撤収</p>
             </div>
         </section>
-
 
         <!-- 料理・飲み物 -->
-        <section id="menu" class="section menu-section">
-            <p class="section-label">FOOD & DRINK</p>
+        <section id="menu" class="section">
             <h2>料理・飲み物</h2>
 
-            <div class="menu-gallery">
+            <div class="photo-grid">
+                <div class="photo-card">
 
-                <div class="menu-card">
                     <img src="165600_0.jpg" alt="料理">
-                    <h3>FOOD</h3>
+
+                    <h1>料理</h1>
+                    <p>当日の料理について</p>
+
+                    <div style="border: 4px double #80b5e0; padding: 20px; text-align: center;">
+                        <h2>COLD</h2>
+                    </div>
+
+                    <p class="menu-text">タパス＆ピンチョス</p>
+                    <p class="menu-text">ベーコンと彩り野菜のシーザーサラダ</p>
+                    <p class="menu-text">海の幸のセビーチェ柑橘風味のヴェネグレット</p>
+                    <p class="menu-text">合鴨ロースのパストラミアンディープと共に</p>
+
+                    <div style="border: 4px double #e08080; padding: 20px; text-align: center;">
+                        <h2>HOT</h2>
+                    </div>
+
+                    <p class="menu-text">フリットミスト</p>
+                    <p class="menu-text">茸と砂肝のアヒージョ　アンチョビの香り</p>
+                    <p class="menu-text">白身魚のポワレ　グリーンオリーブのタプナード</p>
+                    <p class="menu-text">エミリア風　ミートラザニア</p>
+                    <p class="menu-text">豚肩ロースのスパイス焼き　マスタードソース</p>
+                    <p class="menu-text">ナシゴレン</p>
+
+                    <div style="border: 4px double #d4af70; padding: 20px; text-align: center;">
+                        <h2>DESSERT</h2>
+                    </div>
+
+                    <p>専属パティシエによる自家製ケーキ5種</p>
+
                 </div>
 
-                <div class="menu-card">
+                <div class="photo-card">
+
                     <img src="165601_0.jpg" alt="飲み物">
-                    <h3>DRINK</h3>
+
+                    <h1>飲み物</h1>
+                    <p>当日の飲み物について</p>
+
+                    <div style="border: 4px double #1d3557; padding: 20px; text-align: center;">
+                        <h2>ALCOHOL</h2>
+                    </div>
+
+                    <p class="menu-text">ビール</p>
+                    <p class="menu-text">白ワイン</p>
+                    <p class="menu-text">赤ワイン</p>
+
+                    <div style="border: 4px double #1d3557; padding: 20px; text-align: center;">
+                        <h2>NON-ALCOHOL</h2>
+                    </div>
+
+                    <p class="menu-text">ピンクグレープフルーツジュース</p>
+                    <p class="menu-text">アップルジュース</p>
+                    <p class="menu-text">烏龍茶</p>
+
                 </div>
+            </div>
+        </section>
+
+        <!-- 写真共有サイト -->
+        <section id="memory" class="section">
+            <h2>写真共有サイト</h2>
+            <a href="https://two027abiko-photo-1.onrender.com">写真共有サイトはこちら</a>
+
+            <div class="gallery">
+
+                <!-- 写真1
+                <img src="ここに画像のURLを入力" alt="思い出の写真1">
+                -->
+
+                <!-- 写真2
+                <img src="ここに画像のURLを入力" alt="思い出の写真2">
+                -->
+
+                <!-- 写真3
+                <img src="ここに画像のURLを入力" alt="思い出の写真3">
+                -->
+
+                <!-- 写真4
+                <img src="ここに画像のURLを入力" alt="思い出の写真4">
+                -->
+
+                <!-- 写真5
+                <img src="ここに画像のURLを入力" alt="思い出の写真5">
+                -->
+
+                <!-- 写真6
+                <img src="ここに画像のURLを入力" alt="思い出の写真6">
+                -->
 
             </div>
         </section>
 
-
-        <!-- 写真共有 -->
-        <section id="memory" class="section memory-section">
-            <p class="section-label">MEMORY</p>
-            <h2>思い出を共有しよう</h2>
-
-            <p>
-                同窓会当日の写真を共有できます。
-                みんなで思い出を残しましょう。
-            </p>
-
-            <a
-                href="https://two027abiko-photo-1.onrender.com"
-                class="memory-link"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                写真共有サイトへ
-            </a>
-        </section>
-
-
         <!-- お知らせ -->
-        <section class="section notice-section">
-            <p class="section-label">NOTICE</p>
+        <section class="section">
             <h2>お知らせ</h2>
-            <p>
-                当日は時間に余裕をもってお越しください。
-            </p>
+            <ul>
+                <li>時間が来たら素早く会場から出ましょう。</li>
+                <li>忘れ物のないようご注意ください。</li>
+                <li>写真撮影を予定しています。</li>
+                <li>会場はきれいに使いましょう。</li>
+            </ul>
         </section>
 
     </main>
 
-
+    <!-- フッター -->
     <footer>
-        <p>2027 我孫子中学校 同窓会</p>
-        <small>REUNION 2027</small>
+        <p>2027同窓会</p>
     </footer>
-
 
     <!-- オープニング終了処理 -->
     <script>
         const intro = document.getElementById("intro");
         const body = document.body;
 
-        // アニメーションを短縮する設定の端末では演出を省略
         const reduceMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
+        let introFinished = false;
+
         function finishIntro() {
+            if (introFinished) return;
+
+            introFinished = true;
+
             body.classList.remove("intro-active");
             body.classList.add("intro-finished");
 
-            intro.classList.add("intro-hidden");
+            if (intro) {
+                intro.classList.add("intro-hidden");
 
-            // 演出終了後にオープニング画面を取り除く
-            setTimeout(() => {
-                intro.remove();
-            }, 1500);
+                setTimeout(() => {
+                    intro.remove();
+                }, 1500);
+            }
         }
 
         if (reduceMotion) {
             finishIntro();
         } else {
-            // CSSアニメーションの終了を検知
             intro.addEventListener("animationend", (event) => {
                 if (event.animationName === "introFadeOut") {
                     finishIntro();
                 }
             });
 
-            // 万が一イベントが発生しなかった場合の保険
-            setTimeout(() => {
-                if (document.getElementById("intro")) {
-                    finishIntro();
-                }
-            }, 10000);
+            // アニメーションが正常に終了しない場合の予備処理
+            setTimeout(finishIntro, 10000);
         }
     </script>
 
