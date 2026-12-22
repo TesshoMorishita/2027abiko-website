@@ -1,9 +1,11 @@
 
 /* =========================
-   全体設定
+   基本設定
 ========================= */
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -12,551 +14,633 @@ html {
 }
 
 body {
-    margin: 0;
-    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    font-family:
+        "Yu Gothic",
+        "游ゴシック",
+        "Meiryo",
+        sans-serif;
+
+    background: #f7f8fa;
     color: #333;
-    background-color: #f7f8fa;
-    line-height: 1.8;
 }
 
+/* アニメーション中はスクロール禁止 */
+body.intro-active {
+    overflow: hidden;
+    height: 100vh;
+}
 
 /* =========================
-   オープニング
+   オープニング画面
 ========================= */
 
-.hero {
-    height: 100vh;
-    height: 100svh;
-    min-height: 500px;
-
-    position: relative;
-    overflow: hidden;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-    background: #1d3557;
-}
-
-
-/* 背景画像 */
-
-.hero-bg {
-    position: absolute;
-    inset: -5%;
-
-    background-image: url("347608_25-2_abiko.jpg");
-    background-size: cover;
-    background-position: center;
-
-    filter: blur(12px) brightness(0.55);
-    transform: scale(1.1);
-}
-
-
-/* メイン画像 */
-
-.hero-image {
-    position: absolute;
+.intro-screen {
+    position: fixed;
     inset: 0;
+    z-index: 9999;
 
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100svh;
 
-    object-fit: cover;
-    object-position: center;
+    overflow: hidden;
+    background: #111;
 
-    animation: cameraPullBack 7s
-        cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+    animation: introFadeOut 8.5s ease forwards;
 }
 
+/* 背景画像：画面の隙間を自然に埋める */
+.intro-background {
+    position: absolute;
+    inset: -30px;
 
-/* 画像を暗くする */
+    background-image: url("347608_25-2_abiko.jpg");
+    background-position: center;
+    background-size: cover;
 
-.hero::before {
-    content: "";
+    filter: blur(20px) brightness(0.55);
+    transform: scale(1.15);
+}
+
+/* メイン画像 */
+.intro-image {
     position: absolute;
     inset: 0;
 
-    background: rgba(10, 25, 45, 0.22);
-    z-index: 1;
+    background-image: url("347608_25-2_abiko.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    animation: cameraPullBack 7.5s cubic-bezier(
+        0.2, 0.65, 0.25, 1
+    ) forwards;
 }
 
-
-/* 下部の白いグラデーション */
-
-.hero::after {
+/* 写真の上に薄い暗幕 */
+.intro-image::after {
     content: "";
     position: absolute;
-
-    bottom: 0;
-    left: 0;
-    right: 0;
-
-    height: 180px;
+    inset: 0;
 
     background: linear-gradient(
         to bottom,
-        transparent,
-        #f7f8fa
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.15) 45%,
+        rgba(0, 0, 0, 0.55)
     );
-
-    z-index: 3;
-    pointer-events: none;
 }
 
-
 /* =========================
-   タイトル
+   オープニング文字
 ========================= */
 
-.hero-text {
-    position: relative;
+.intro-text {
+    position: absolute;
     z-index: 2;
 
-    color: white;
-    padding: 20px;
+    top: 50%;
+    left: 50%;
 
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-}
-
-
-/* 学校名 */
-
-.hero-subtitle {
-    font-family: "Noto Serif JP", serif;
-    font-size: 17px;
-    letter-spacing: 6px;
-
-    opacity: 0;
-
-    animation: titleAppear 2s ease-out 3s forwards;
-}
-
-
-/* REUNION 2027 */
-
-.hero-text h2 {
-    font-family: "Noto Serif JP", serif;
-    font-size: clamp(32px, 6vw, 58px);
-    font-weight: 500;
-    letter-spacing: 4px;
-
-    margin: 15px 0;
-
-    opacity: 0;
-
-    animation: titleAppear 2s ease-out 4s forwards;
-}
-
-
-/* 開催年 */
-
-.hero-date {
-    font-family: "Noto Serif JP", serif;
-    font-size: 15px;
-    letter-spacing: 4px;
-
-    opacity: 0;
-
-    animation: titleAppear 2s ease-out 5s forwards;
-}
-
-
-/* =========================
-   カメラが引く演出
-========================= */
-
-@keyframes cameraPullBack {
-
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(0.84);
-    }
-
-}
-
-
-/* =========================
-   文字が浮かび上がる演出
-========================= */
-
-@keyframes titleAppear {
-
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-        filter: blur(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-
-}
-
-
-/* =========================
-   スクロール案内
-========================= */
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 30px;
-    z-index: 4;
+    width: 90%;
+    text-align: center;
 
     color: white;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    animation: titleAppear 1.8s ease 2.7s forwards;
+}
+
+.intro-subtitle {
     font-size: 11px;
-    letter-spacing: 4px;
-
-    opacity: 0;
-
-    animation: scrollAppear 1.5s ease 6.5s forwards;
+    letter-spacing: 0.35em;
+    margin-bottom: 18px;
 }
 
+.intro-text h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 9vw, 90px);
+    font-weight: normal;
+    letter-spacing: 0.12em;
+}
 
-.scroll-indicator::after {
-    content: "";
-    display: block;
+.intro-year {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 42px);
+    letter-spacing: 0.3em;
+    margin-top: 8px;
+}
 
-    width: 1px;
-    height: 35px;
+.intro-line {
+    width: 55px;
+    height: 1px;
 
     background: white;
-    margin: 8px auto 0;
+
+    margin: 28px auto;
 }
 
+.intro-school {
+    font-size: 14px;
+    letter-spacing: 0.25em;
+}
 
-@keyframes scrollAppear {
+/* 画面下部 */
+.intro-bottom {
+    position: absolute;
+    z-index: 2;
 
+    bottom: 35px;
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+
+    opacity: 0;
+
+    animation: bottomAppear 1.5s ease 4.2s forwards;
+}
+
+/* =========================
+   アニメーション
+========================= */
+
+/* カメラが引いていく */
+@keyframes cameraPullBack {
+    0% {
+        transform: scale(1.4);
+        filter: brightness(0.75);
+    }
+
+    30% {
+        transform: scale(1.22);
+        filter: brightness(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* タイトルが浮かび上がる */
+@keyframes titleAppear {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translate(-50%, -45%);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* 下部の文字 */
+@keyframes bottomAppear {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(12px);
     }
 
     to {
-        opacity: 1;
+        opacity: 0.8;
         transform: translateY(0);
     }
-
 }
 
+/* 最後に写真全体が消えてサイトにつながる */
+@keyframes introFadeOut {
+    0%, 82% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* =========================
+   通常サイトの表示
+========================= */
+
+.site-header,
+main,
+footer {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+body.intro-finished .site-header,
+body.intro-finished main,
+body.intro-finished footer {
+    opacity: 1;
+}
 
 /* =========================
    ヘッダー
 ========================= */
 
-header {
-    background-color: #1d3557;
-    color: white;
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
-    padding: 20px;
-    text-align: center;
+    background: #1d3557;
+    color: white;
 }
 
-header h1 {
-    margin: 0 0 10px;
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 12px;
+    font-size: 13px;
 }
 
+nav a:hover {
+    opacity: 0.7;
+}
 
 /* =========================
-   メインコンテンツ
+   メインビジュアル
 ========================= */
 
-main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 20px;
+.hero {
+    position: relative;
+    height: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    color: white;
 }
 
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.5)
+        ),
+        url("347608_25-2_abiko.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.hero-subtitle {
+    letter-spacing: 0.3em;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 7vw, 70px);
+    font-weight: normal;
+    letter-spacing: 0.1em;
+}
+
+.hero-content p:last-child {
+    margin-top: 20px;
+    letter-spacing: 0.2em;
+}
+
+/* =========================
+   共通セクション
+========================= */
 
 .section {
-    background-color: white;
+    max-width: 1000px;
+    margin: auto;
+    padding: 90px 25px;
 
-    padding: 35px;
-    margin: 30px 0;
-
-    border-radius: 8px;
+    text-align: center;
 }
 
+.section-label {
+    color: #718096;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    margin-bottom: 15px;
+}
 
 .section h2 {
     color: #1d3557;
-
-    border-bottom: 2px solid #dce4ec;
-    padding-bottom: 10px;
-
-    margin-top: 0;
+    font-family: "Noto Serif JP", serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin-bottom: 35px;
 }
 
+.section > p:not(.section-label) {
+    line-height: 2;
+}
 
-/* Welcome */
+/* =========================
+   はじめに
+========================= */
 
 .welcome {
-    margin-top: 0;
+    max-width: 750px;
 }
 
+.welcome h2 {
+    margin-bottom: 25px;
+}
 
 /* =========================
    開催情報
 ========================= */
 
-.info {
-    background-color: #f1f4f8;
-    padding: 20px;
-    border-radius: 6px;
+.info-section {
+    max-width: none;
+    background: #edf1f5;
 }
 
-.info p {
-    margin: 8px 0;
-}
+.info-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
 
-
-#date > img {
-    display: block;
-
-    width: 100%;
-    max-width: 500px;
-    height: auto;
-
-    margin: 20px auto;
-
+    background: white;
     border-radius: 8px;
 }
 
+.info-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item span {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+}
+
+.info-item p {
+    font-size: 17px;
+}
+
+.info-item .small-text {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #777;
+}
 
 /* =========================
-   スケジュール
+   当日の流れ
 ========================= */
 
-.timeline p {
+.schedule-list {
+    max-width: 650px;
+    margin: auto;
+    text-align: left;
+}
+
+.schedule-item {
+    display: flex;
+    gap: 30px;
+
+    padding: 30px 15px;
     border-bottom: 1px solid #ddd;
-    padding: 10px 0;
 }
 
-.timeline span {
-    display: inline-block;
-
-    width: 90px;
-
-    font-weight: bold;
+.schedule-time {
     color: #1d3557;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    min-width: 80px;
 }
 
+.schedule-item h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.schedule-item p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
 
 /* =========================
    料理・飲み物
 ========================= */
 
-.photo-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+.menu-section {
+    max-width: none;
+    background: #edf1f5;
 }
 
+.menu-gallery {
+    max-width: 800px;
+    margin: auto;
 
-.photo-card {
-    background-color: #f1f4f8;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
 
+.menu-card {
+    background: white;
     padding: 15px;
     border-radius: 8px;
-
-    text-align: center;
 }
 
-
-.photo-card img {
+.menu-card img {
     width: 100%;
-    height: auto;
-
-    border-radius: 8px;
-
-    display: block;
-    margin-top: 10px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
 }
 
-
-/* メニュー見出し */
-
-.menu-heading {
-    border: 4px double;
-
-    padding: 20px;
-    text-align: center;
-
-    margin-top: 25px;
-}
-
-.menu-heading h2 {
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-
-/* COLD */
-
-.menu-heading.cold {
-    border-color: #80b5e0;
-}
-
-
-/* HOT */
-
-.menu-heading.hot {
-    border-color: #e08080;
-}
-
-
-/* DESSERT */
-
-.menu-heading.dessert {
-    border-color: #d4af70;
-}
-
-
-/* ALCOHOL */
-
-.menu-heading.alcohol {
-    border-color: #1d3557;
-}
-
-
-/* NON-ALCOHOL */
-
-.menu-heading.non-alcohol {
-    border-color: #1d3557;
-}
-
-
-/* メニュー文字 */
-
-.menu-text {
-    font-family: "Noto Serif JP", serif;
-
-    font-size: 16px;
-    letter-spacing: 1px;
-    line-height: 1.8;
-}
-
-
-/* =========================
-   写真共有サイト
-========================= */
-
-.gallery {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-
+.menu-card h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 0.2em;
     margin-top: 20px;
 }
 
+/* =========================
+   写真共有
+========================= */
 
-.gallery img {
-    width: 100%;
-
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-
-    border-radius: 6px;
+.memory-section {
+    background: white;
 }
 
+.memory-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 35px;
+
+    background: #1d3557;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 4px;
+
+    transition: 0.3s;
+}
+
+.memory-link:hover {
+    background: #345477;
+}
+
+/* =========================
+   お知らせ
+========================= */
+
+.notice-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
 
 /* =========================
    フッター
 ========================= */
 
 footer {
-    background-color: #1d3557;
-
+    padding: 35px 20px;
+    background: #1d3557;
     color: white;
     text-align: center;
-
-    padding: 20px;
 }
 
+footer p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+footer small {
+    font-family: Georgia, serif;
+    letter-spacing: 0.25em;
+    font-size: 10px;
+}
 
 /* =========================
    スマートフォン対応
 ========================= */
 
-@media (max-width: 600px) {
+@media screen and (max-width: 700px) {
+
+    .header-inner {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
 
     nav a {
-        display: inline-block;
-        margin: 5px;
-        font-size: 13px;
+        font-size: 11px;
     }
 
     .hero {
-        min-height: 450px;
-    }
-
-    .hero-subtitle {
-        font-size: 14px;
-        letter-spacing: 4px;
-    }
-
-    .hero-text h2 {
-        font-size: 32px;
-        letter-spacing: 2px;
-    }
-
-    .hero-date {
-        font-size: 13px;
-        letter-spacing: 3px;
+        height: 420px;
     }
 
     .section {
+        padding: 65px 20px;
+    }
+
+    .section h2 {
+        font-size: 22px;
+    }
+
+    .info-card {
         padding: 20px;
     }
 
-    .photo-grid {
+    .menu-gallery {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .gallery {
-        grid-template-columns: 1fr;
+    .menu-card img {
+        height: 220px;
     }
 
+    .schedule-item {
+        gap: 15px;
+    }
+
+    .schedule-time {
+        min-width: 65px;
+        font-size: 20px;
+    }
+
+    .intro-text h1 {
+        letter-spacing: 0.06em;
+    }
+
+    .intro-school {
+        font-size: 12px;
+    }
 }
 
-
-/* =========================
-   アニメーション軽減
-========================= */
-
+/* 動きを減らす設定を使用している場合 */
 @media (prefers-reduced-motion: reduce) {
-
-    .hero-image,
-    .hero-subtitle,
-    .hero-text h2,
-    .hero-date,
-    .scroll-indicator {
-        animation: none;
-        opacity: 1;
-        transform: none;
-        filter: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
-
-    html {
-        scroll-behavior: auto;
-    }
-
 }
