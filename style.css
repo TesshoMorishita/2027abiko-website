@@ -1,7 +1,14 @@
 
-/* 全体 */
+/* =========================
+   全体
+========================= */
+
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -12,7 +19,11 @@ body {
     line-height: 1.8;
 }
 
-/* ヘッダー */
+
+/* =========================
+   ヘッダー
+========================= */
+
 header {
     background-color: #1d3557;
     color: white;
@@ -30,173 +41,533 @@ nav a {
     margin: 0 12px;
 }
 
-/* メインビジュアル */
+
+/* =========================
+   メインビジュアル
+   Parallax風アニメーション
+========================= */
+
 .hero {
-    min-height: 400px;
-    background-color: #dce4ec;
+    height: 85vh;
+    min-height: 500px;
+
+    position: relative;
+    overflow: hidden;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     text-align: center;
-    position: relative;
-    overflow: hidden;
+    background-color: #1d3557;
 }
 
-/* メイン写真を表示するとき */
-.hero img {
+
+/* 背景画像 */
+
+.hero-bg {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    inset: 0;
+
+    background-image: url("347608_25-2_abiko.jpg");
+    background-size: cover;
+    background-position: center;
+
+    animation: zoomIn 12s ease-out forwards;
 }
+
+
+/* 背景を暗くする */
+
+.hero-bg::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(10, 25, 45, 0.35);
+}
+
+
+/* メインタイトル */
 
 .hero-text {
     position: relative;
-    z-index: 1;
-    background-color: rgba(255, 255, 255, 0.85);
-    padding: 25px 45px;
-    border-radius: 8px;
+    z-index: 2;
+
+    color: white;
+    background: transparent;
+
+    padding: 25px;
+
+    animation: fadeUp 2s ease-out both;
 }
 
+
 .hero-text h2 {
-    font-size: 42px;
-    margin: 5px 0;
+    font-family: "Noto Serif JP", serif;
+
+    font-size: clamp(30px, 6vw, 55px);
+
+    letter-spacing: 4px;
+    margin: 10px 0;
+}
+
+
+.hero-subtitle {
+    letter-spacing: 5px;
+    font-size: 16px;
+}
+
+
+.hero-date {
     letter-spacing: 3px;
 }
 
-/* 各セクション */
+
+/* 背景画像の拡大アニメーション */
+
+@keyframes zoomIn {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+
+}
+
+
+/* 文字のフェードイン */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* スクロール案内 */
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 20px;
+
+    z-index: 3;
+
+    color: white;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+.scroll-indicator::after {
+
+    content: "";
+
+    display: block;
+
+    width: 1px;
+    height: 35px;
+
+    background: white;
+
+    margin: 8px auto 0;
+
+}
+
+
+/* =========================
+   各セクション
+========================= */
+
 main {
     max-width: 1000px;
+
     margin: 0 auto;
+
     padding: 20px;
 }
 
 .section {
+
     background-color: white;
+
     padding: 35px;
+
     margin: 30px 0;
+
     border-radius: 8px;
+
 }
 
 .section h2 {
+
     color: #1d3557;
+
     border-bottom: 2px solid #dce4ec;
+
     padding-bottom: 10px;
+
     margin-top: 0;
+
 }
 
-/* 開催情報 */
+
+/* =========================
+   開催情報
+========================= */
+
 .info {
+
     background-color: #f1f4f8;
+
     padding: 20px;
+
     border-radius: 6px;
+
 }
 
 .info p {
     margin: 8px 0;
 }
 
-/* スケジュール */
+
+/* 会場写真 */
+
+#date > img {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    height: auto;
+
+    margin: 20px auto;
+
+    border-radius: 8px;
+
+}
+
+
+/* =========================
+   スケジュール
+========================= */
+
 .timeline p {
+
     border-bottom: 1px solid #ddd;
+
     padding: 10px 0;
+
 }
 
 .timeline span {
+
     display: inline-block;
+
     width: 90px;
+
     font-weight: bold;
+
     color: #1d3557;
+
 }
 
-/* 料理・飲み物 */
+
+/* =========================
+   料理・飲み物
+========================= */
+
 .photo-grid {
+
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
+
     gap: 20px;
+
 }
+
 
 .photo-card {
+
     background-color: #f1f4f8;
+
     padding: 15px;
+
     border-radius: 8px;
+
     text-align: center;
+
 }
 
-/* 写真共通 */
-.photo-card img,
-.info img {
+
+/* 料理・飲み物の画像 */
+
+.photo-card img {
+
     width: 100%;
-    border-radius: 6px;
+
+    height: auto;
+
+    border-radius: 8px;
+
+    display: block;
+
     margin-top: 10px;
+
 }
 
-/* 思い出の写真 */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 20px;
+
+/* メニューの見出し */
+
+.menu-heading {
+
+    border: 4px double;
+
+    padding: 20px;
+
+    text-align: center;
+
+    margin-top: 25px;
+
 }
+
+
+.menu-heading h2 {
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+}
+
+
+/* COLD */
+
+.menu-heading.cold {
+    border-color: #80b5e0;
+}
+
+
+/* HOT */
+
+.menu-heading.hot {
+    border-color: #e08080;
+}
+
+
+/* DESSERT */
+
+.menu-heading.dessert {
+    border-color: #d4af70;
+}
+
+
+/* ALCOHOL */
+
+.menu-heading.alcohol {
+    border-color: #1d3557;
+}
+
+
+/* NON-ALCOHOL */
+
+.menu-heading.non-alcohol {
+    border-color: #1d3557;
+}
+
+
+/* メニューの文字 */
+
+.menu-text {
+
+    font-family: "Noto Serif JP", serif;
+
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================
+   思い出の写真
+========================= */
+
+.gallery {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
 
 .gallery img {
+
     width: 100%;
+
     aspect-ratio: 4 / 3;
+
     object-fit: cover;
+
     border-radius: 6px;
+
 }
 
-/* フッター */
+
+/* =========================
+   フッター
+========================= */
+
 footer {
+
     background-color: #1d3557;
+
     color: white;
+
     text-align: center;
+
     padding: 20px;
+
 }
 
-/* スマートフォン対応 */
+
+/* =========================
+   スマートフォン対応
+========================= */
+
 @media (max-width: 600px) {
+
+    /* ナビゲーション */
+
     nav a {
+
         display: inline-block;
+
         margin: 5px;
+
+        font-size: 13px;
+
     }
+
+
+    /* メインビジュアル */
+
+    .hero {
+
+        height: 75vh;
+
+        min-height: 450px;
+
+    }
+
+
+    .hero-bg {
+
+        background-position: center;
+
+    }
+
+
+    .hero-text {
+
+        padding: 15px;
+
+    }
+
 
     .hero-text h2 {
-        font-size: 28px;
+
+        font-size: 32px;
+
+        letter-spacing: 2px;
+
     }
+
+
+    .hero-subtitle {
+
+        font-size: 14px;
+
+    }
+
+
+    .hero-date {
+
+        font-size: 13px;
+
+    }
+
+
+    /* セクション */
 
     .section {
+
         padding: 20px;
+
     }
 
-    .photo-grid,
-    .gallery {
+
+    /* 料理・飲み物 */
+
+    .photo-grid {
+
         grid-template-columns: 1fr;
+
     }
+
+
+    /* 写真一覧 */
+
+    .gallery {
+
+        grid-template-columns: 1fr;
+
+    }
+
 }
 
-/* 料理・飲み物の画像設定 */
-.photo-card img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-}
 
-/* 開催情報の会場写真 */
-#date > img {
-    display: block;
-    width: 100%;
-    max-width: 500px;
-    height: auto;
-    margin: 20px auto;
-    border-radius: 8px;
-}
+/* =========================
+   アニメーション軽減設定
+========================= */
 
-/* 料理・飲み物の文字を明朝体にする */
-.menu-text {
-    font-family: "Noto Serif JP", serif;
-    font-size: 16px;
-    letter-spacing: 1px;
-    line-height: 1.8;
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-bg,
+    .hero-text {
+
+        animation: none;
+
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
 }
