@@ -1,6 +1,6 @@
 
 /* =========================
-   全体
+   全体設定
 ========================= */
 
 * {
@@ -13,133 +13,87 @@ html {
 
 body {
     margin: 0;
-
     font-family: "Yu Gothic", "Meiryo", sans-serif;
-
     color: #333;
-
     background-color: #f7f8fa;
-
     line-height: 1.8;
 }
 
 
 /* =========================
-   ヘッダー
-========================= */
-
-header {
-
-    background-color: #1d3557;
-
-    color: white;
-
-    padding: 20px;
-
-    text-align: center;
-
-}
-
-header h1 {
-
-    margin: 0 0 10px;
-
-}
-
-nav a {
-
-    color: white;
-
-    text-decoration: none;
-
-    margin: 0 12px;
-
-}
-
-
-/* =========================
-   メインビジュアル
-   Cinematic Opening
+   オープニング
 ========================= */
 
 .hero {
-
-    height: 90vh;
-
+    height: 100vh;
+    height: 100svh;
     min-height: 500px;
 
     position: relative;
-
     overflow: hidden;
 
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     text-align: center;
-
-    background-color: #1d3557;
-
+    background: #1d3557;
 }
 
 
-/* =========================
-   背景画像
-========================= */
+/* 背景画像 */
 
 .hero-bg {
-
     position: absolute;
-
-    inset: 0;
+    inset: -5%;
 
     background-image: url("347608_25-2_abiko.jpg");
-
     background-size: cover;
+    background-position: center;
 
-    background-position: center center;
-
-    background-repeat: no-repeat;
-
-    /* カメラがゆっくり引く */
-
-    animation: cameraPullBack 9s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
-
+    filter: blur(12px) brightness(0.55);
+    transform: scale(1.1);
 }
 
 
-/* 背景を少し暗くする */
+/* メイン画像 */
 
-.hero-bg::after {
-
-    content: "";
-
+.hero-image {
     position: absolute;
-
     inset: 0;
 
-    background: rgba(10, 25, 45, 0.25);
+    width: 100%;
+    height: 100%;
 
+    object-fit: cover;
+    object-position: center;
+
+    animation: cameraPullBack 7s
+        cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
 }
 
 
-/* =========================
-   下部の白いグラデーション
-========================= */
+/* 画像を暗くする */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(10, 25, 45, 0.22);
+    z-index: 1;
+}
+
+
+/* 下部の白いグラデーション */
 
 .hero::after {
-
     content: "";
-
     position: absolute;
 
-    left: 0;
-
-    right: 0;
-
     bottom: 0;
+    left: 0;
+    right: 0;
 
     height: 180px;
 
@@ -149,10 +103,8 @@ nav a {
         #f7f8fa
     );
 
-    z-index: 1;
-
+    z-index: 3;
     pointer-events: none;
-
 }
 
 
@@ -161,93 +113,70 @@ nav a {
 ========================= */
 
 .hero-text {
-
     position: relative;
-
     z-index: 2;
 
     color: white;
-
-    background: transparent;
-
     padding: 20px;
 
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 
 /* 学校名 */
 
 .hero-subtitle {
-
     font-family: "Noto Serif JP", serif;
-
     font-size: 17px;
-
     letter-spacing: 6px;
 
     opacity: 0;
 
-    animation: titleAppear 2s ease-out 2.5s forwards;
-
+    animation: titleAppear 2s ease-out 3s forwards;
 }
 
 
 /* REUNION 2027 */
 
 .hero-text h2 {
-
     font-family: "Noto Serif JP", serif;
-
     font-size: clamp(32px, 6vw, 58px);
-
     font-weight: 500;
-
     letter-spacing: 4px;
 
     margin: 15px 0;
 
     opacity: 0;
 
-    animation: titleAppear 2s ease-out 3.5s forwards;
-
+    animation: titleAppear 2s ease-out 4s forwards;
 }
 
 
-/* 2027年 同窓会 */
+/* 開催年 */
 
 .hero-date {
-
     font-family: "Noto Serif JP", serif;
-
     font-size: 15px;
-
     letter-spacing: 4px;
 
     opacity: 0;
 
-    animation: titleAppear 2s ease-out 4.5s forwards;
-
+    animation: titleAppear 2s ease-out 5s forwards;
 }
 
 
 /* =========================
-   カメラが引いていく演出
+   カメラが引く演出
 ========================= */
 
 @keyframes cameraPullBack {
 
-    0% {
-
-        transform: scale(1.15);
-
+    from {
+        transform: scale(1);
     }
 
-    100% {
-
-        transform: scale(1);
-
+    to {
+        transform: scale(0.84);
     }
 
 }
@@ -259,130 +188,125 @@ nav a {
 
 @keyframes titleAppear {
 
-    0% {
-
+    from {
         opacity: 0;
-
         transform: translateY(25px);
-
         filter: blur(8px);
-
     }
 
-    100% {
-
+    to {
         opacity: 1;
-
         transform: translateY(0);
-
         filter: blur(0);
-
     }
 
 }
 
 
 /* =========================
-   SCROLL表示
+   スクロール案内
 ========================= */
 
 .scroll-indicator {
-
     position: absolute;
-
     bottom: 30px;
-
-    z-index: 3;
+    z-index: 4;
 
     color: white;
-
     font-size: 11px;
-
     letter-spacing: 4px;
 
     opacity: 0;
 
-    animation: scrollAppear 1.5s ease 5.5s forwards;
-
+    animation: scrollAppear 1.5s ease 6.5s forwards;
 }
 
 
 .scroll-indicator::after {
-
     content: "";
-
     display: block;
 
     width: 1px;
-
     height: 35px;
 
     background: white;
-
     margin: 8px auto 0;
-
 }
 
 
 @keyframes scrollAppear {
 
     from {
-
         opacity: 0;
-
         transform: translateY(-10px);
-
     }
 
     to {
-
         opacity: 1;
-
         transform: translateY(0);
-
     }
 
 }
 
 
 /* =========================
-   各セクション
+   ヘッダー
+========================= */
+
+header {
+    background-color: #1d3557;
+    color: white;
+
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+
+/* =========================
+   メインコンテンツ
 ========================= */
 
 main {
-
     max-width: 1000px;
-
     margin: 0 auto;
-
     padding: 20px;
-
 }
 
 
 .section {
-
     background-color: white;
 
     padding: 35px;
-
     margin: 30px 0;
 
     border-radius: 8px;
-
 }
 
 
 .section h2 {
-
     color: #1d3557;
 
     border-bottom: 2px solid #dce4ec;
-
     padding-bottom: 10px;
 
     margin-top: 0;
+}
 
+
+/* Welcome */
+
+.welcome {
+    margin-top: 0;
 }
 
 
@@ -391,39 +315,26 @@ main {
 ========================= */
 
 .info {
-
     background-color: #f1f4f8;
-
     padding: 20px;
-
     border-radius: 6px;
-
 }
-
 
 .info p {
-
     margin: 8px 0;
-
 }
 
 
-/* 会場写真 */
-
 #date > img {
-
     display: block;
 
     width: 100%;
-
     max-width: 500px;
-
     height: auto;
 
     margin: 20px auto;
 
     border-radius: 8px;
-
 }
 
 
@@ -432,24 +343,17 @@ main {
 ========================= */
 
 .timeline p {
-
     border-bottom: 1px solid #ddd;
-
     padding: 10px 0;
-
 }
 
-
 .timeline span {
-
     display: inline-block;
 
     width: 90px;
 
     font-weight: bold;
-
     color: #1d3557;
-
 }
 
 
@@ -458,159 +362,119 @@ main {
 ========================= */
 
 .photo-grid {
-
     display: grid;
 
     grid-template-columns: repeat(2, 1fr);
-
     gap: 20px;
-
 }
 
 
 .photo-card {
-
     background-color: #f1f4f8;
 
     padding: 15px;
-
     border-radius: 8px;
 
     text-align: center;
-
 }
 
 
-/* 料理・飲み物の画像 */
-
 .photo-card img {
-
     width: 100%;
-
     height: auto;
 
     border-radius: 8px;
 
     display: block;
-
     margin-top: 10px;
-
 }
 
 
 /* メニュー見出し */
 
 .menu-heading {
-
     border: 4px double;
 
     padding: 20px;
-
     text-align: center;
 
     margin-top: 25px;
-
 }
 
-
 .menu-heading h2 {
-
     margin: 0;
-
     padding: 0;
-
     border: none;
-
 }
 
 
 /* COLD */
 
 .menu-heading.cold {
-
     border-color: #80b5e0;
-
 }
 
 
 /* HOT */
 
 .menu-heading.hot {
-
     border-color: #e08080;
-
 }
 
 
 /* DESSERT */
 
 .menu-heading.dessert {
-
     border-color: #d4af70;
-
 }
 
 
 /* ALCOHOL */
 
 .menu-heading.alcohol {
-
     border-color: #1d3557;
-
 }
 
 
 /* NON-ALCOHOL */
 
 .menu-heading.non-alcohol {
-
     border-color: #1d3557;
-
 }
 
 
-/* メニューの文字 */
+/* メニュー文字 */
 
 .menu-text {
-
     font-family: "Noto Serif JP", serif;
 
     font-size: 16px;
-
     letter-spacing: 1px;
-
     line-height: 1.8;
-
 }
 
 
 /* =========================
-   思い出の写真
+   写真共有サイト
 ========================= */
 
 .gallery {
-
     display: grid;
 
     grid-template-columns: repeat(3, 1fr);
-
     gap: 15px;
 
     margin-top: 20px;
-
 }
 
 
 .gallery img {
-
     width: 100%;
 
     aspect-ratio: 4 / 3;
-
     object-fit: cover;
 
     border-radius: 6px;
-
 }
 
 
@@ -619,15 +483,12 @@ main {
 ========================= */
 
 footer {
-
     background-color: #1d3557;
 
     color: white;
-
     text-align: center;
 
     padding: 20px;
-
 }
 
 
@@ -637,135 +498,65 @@ footer {
 
 @media (max-width: 600px) {
 
-    /* ナビゲーション */
-
     nav a {
-
         display: inline-block;
-
         margin: 5px;
-
         font-size: 13px;
-
     }
-
-
-    /* メインビジュアル */
 
     .hero {
-
-        height: 85svh;
-
         min-height: 450px;
-
     }
-
-
-    .hero-bg {
-
-        background-position: center center;
-
-    }
-
-
-    .hero-text {
-
-        padding: 15px;
-
-    }
-
 
     .hero-subtitle {
-
         font-size: 14px;
-
         letter-spacing: 4px;
-
     }
-
 
     .hero-text h2 {
-
         font-size: 32px;
-
         letter-spacing: 2px;
-
     }
-
 
     .hero-date {
-
         font-size: 13px;
-
         letter-spacing: 3px;
-
     }
-
-
-    /* セクション */
 
     .section {
-
         padding: 20px;
-
     }
-
-
-    /* 料理・飲み物 */
 
     .photo-grid {
-
         grid-template-columns: 1fr;
-
     }
 
-
-    /* 写真一覧 */
-
     .gallery {
-
         grid-template-columns: 1fr;
-
     }
 
 }
 
 
 /* =========================
-   アニメーション軽減設定
+   アニメーション軽減
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .hero-bg,
+    .hero-image,
     .hero-subtitle,
     .hero-text h2,
     .hero-date,
     .scroll-indicator {
-
         animation: none;
-
-    }
-
-
-    .hero-subtitle,
-    .hero-text h2,
-    .hero-date,
-    .scroll-indicator {
-
         opacity: 1;
-
         transform: none;
-
         filter: none;
-
     }
-
 
     html {
-
         scroll-behavior: auto;
-
     }
 
 }
