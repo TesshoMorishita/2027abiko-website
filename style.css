@@ -13,9 +13,13 @@ html {
 
 body {
     margin: 0;
+
     font-family: "Yu Gothic", "Meiryo", sans-serif;
+
     color: #333;
+
     background-color: #f7f8fa;
+
     line-height: 1.8;
 }
 
@@ -25,151 +29,281 @@ body {
 ========================= */
 
 header {
+
     background-color: #1d3557;
+
     color: white;
+
     padding: 20px;
+
     text-align: center;
+
 }
 
 header h1 {
+
     margin: 0 0 10px;
+
 }
 
 nav a {
+
     color: white;
+
     text-decoration: none;
+
     margin: 0 12px;
+
 }
 
 
 /* =========================
    メインビジュアル
-   Parallax風アニメーション
+   Cinematic Opening
 ========================= */
 
 .hero {
-    height: 85vh;
+
+    height: 90vh;
+
     min-height: 500px;
 
     position: relative;
+
     overflow: hidden;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     text-align: center;
+
     background-color: #1d3557;
+
 }
 
 
-/* 背景画像 */
+/* =========================
+   背景画像
+========================= */
 
 .hero-bg {
+
     position: absolute;
+
     inset: 0;
 
     background-image: url("347608_25-2_abiko.jpg");
-    background-size: cover;
-    background-position: center;
 
-    animation: zoomIn 12s ease-out forwards;
+    background-size: cover;
+
+    background-position: center center;
+
+    background-repeat: no-repeat;
+
+    /* カメラがゆっくり引く */
+
+    animation: cameraPullBack 9s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+
 }
 
 
-/* 背景を暗くする */
+/* 背景を少し暗くする */
 
 .hero-bg::after {
+
     content: "";
 
     position: absolute;
+
     inset: 0;
 
-    background: rgba(10, 25, 45, 0.35);
+    background: rgba(10, 25, 45, 0.25);
+
 }
 
 
-/* メインタイトル */
+/* =========================
+   下部の白いグラデーション
+========================= */
+
+.hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    height: 180px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #f7f8fa
+    );
+
+    z-index: 1;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================
+   タイトル
+========================= */
 
 .hero-text {
+
     position: relative;
+
     z-index: 2;
 
     color: white;
+
     background: transparent;
 
-    padding: 25px;
+    padding: 20px;
 
-    animation: fadeUp 2s ease-out both;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+
 }
 
 
-.hero-text h2 {
-    font-family: "Noto Serif JP", serif;
-
-    font-size: clamp(30px, 6vw, 55px);
-
-    letter-spacing: 4px;
-    margin: 10px 0;
-}
-
+/* 学校名 */
 
 .hero-subtitle {
-    letter-spacing: 5px;
-    font-size: 16px;
+
+    font-family: "Noto Serif JP", serif;
+
+    font-size: 17px;
+
+    letter-spacing: 6px;
+
+    opacity: 0;
+
+    animation: titleAppear 2s ease-out 2.5s forwards;
+
 }
 
+
+/* REUNION 2027 */
+
+.hero-text h2 {
+
+    font-family: "Noto Serif JP", serif;
+
+    font-size: clamp(32px, 6vw, 58px);
+
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    margin: 15px 0;
+
+    opacity: 0;
+
+    animation: titleAppear 2s ease-out 3.5s forwards;
+
+}
+
+
+/* 2027年 同窓会 */
 
 .hero-date {
-    letter-spacing: 3px;
+
+    font-family: "Noto Serif JP", serif;
+
+    font-size: 15px;
+
+    letter-spacing: 4px;
+
+    opacity: 0;
+
+    animation: titleAppear 2s ease-out 4.5s forwards;
+
 }
 
 
-/* 背景画像の拡大アニメーション */
+/* =========================
+   カメラが引いていく演出
+========================= */
 
-@keyframes zoomIn {
+@keyframes cameraPullBack {
 
-    from {
-        transform: scale(1);
-    }
+    0% {
 
-    to {
         transform: scale(1.15);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
     }
 
 }
 
 
-/* 文字のフェードイン */
+/* =========================
+   文字が浮かび上がる演出
+========================= */
 
-@keyframes fadeUp {
+@keyframes titleAppear {
 
-    from {
+    0% {
+
         opacity: 0;
-        transform: translateY(30px);
+
+        transform: translateY(25px);
+
+        filter: blur(8px);
+
     }
 
-    to {
+    100% {
+
         opacity: 1;
+
         transform: translateY(0);
+
+        filter: blur(0);
+
     }
 
 }
 
 
-/* スクロール案内 */
+/* =========================
+   SCROLL表示
+========================= */
 
 .scroll-indicator {
+
     position: absolute;
 
-    bottom: 20px;
+    bottom: 30px;
 
     z-index: 3;
 
     color: white;
 
     font-size: 11px;
-    letter-spacing: 3px;
+
+    letter-spacing: 4px;
+
+    opacity: 0;
+
+    animation: scrollAppear 1.5s ease 5.5s forwards;
+
 }
 
 
@@ -180,6 +314,7 @@ nav a {
     display: block;
 
     width: 1px;
+
     height: 35px;
 
     background: white;
@@ -189,17 +324,41 @@ nav a {
 }
 
 
+@keyframes scrollAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
 /* =========================
    各セクション
 ========================= */
 
 main {
+
     max-width: 1000px;
 
     margin: 0 auto;
 
     padding: 20px;
+
 }
+
 
 .section {
 
@@ -212,6 +371,7 @@ main {
     border-radius: 8px;
 
 }
+
 
 .section h2 {
 
@@ -240,8 +400,11 @@ main {
 
 }
 
+
 .info p {
+
     margin: 8px 0;
+
 }
 
 
@@ -275,6 +438,7 @@ main {
     padding: 10px 0;
 
 }
+
 
 .timeline span {
 
@@ -334,7 +498,7 @@ main {
 }
 
 
-/* メニューの見出し */
+/* メニュー見出し */
 
 .menu-heading {
 
@@ -363,35 +527,45 @@ main {
 /* COLD */
 
 .menu-heading.cold {
+
     border-color: #80b5e0;
+
 }
 
 
 /* HOT */
 
 .menu-heading.hot {
+
     border-color: #e08080;
+
 }
 
 
 /* DESSERT */
 
 .menu-heading.dessert {
+
     border-color: #d4af70;
+
 }
 
 
 /* ALCOHOL */
 
 .menu-heading.alcohol {
+
     border-color: #1d3557;
+
 }
 
 
 /* NON-ALCOHOL */
 
 .menu-heading.non-alcohol {
+
     border-color: #1d3557;
+
 }
 
 
@@ -480,7 +654,7 @@ footer {
 
     .hero {
 
-        height: 75vh;
+        height: 85svh;
 
         min-height: 450px;
 
@@ -489,7 +663,7 @@ footer {
 
     .hero-bg {
 
-        background-position: center;
+        background-position: center center;
 
     }
 
@@ -497,6 +671,15 @@ footer {
     .hero-text {
 
         padding: 15px;
+
+    }
+
+
+    .hero-subtitle {
+
+        font-size: 14px;
+
+        letter-spacing: 4px;
 
     }
 
@@ -510,16 +693,11 @@ footer {
     }
 
 
-    .hero-subtitle {
-
-        font-size: 14px;
-
-    }
-
-
     .hero-date {
 
         font-size: 13px;
+
+        letter-spacing: 3px;
 
     }
 
@@ -560,14 +738,34 @@ footer {
 @media (prefers-reduced-motion: reduce) {
 
     .hero-bg,
-    .hero-text {
+    .hero-subtitle,
+    .hero-text h2,
+    .hero-date,
+    .scroll-indicator {
 
         animation: none;
 
     }
 
+
+    .hero-subtitle,
+    .hero-text h2,
+    .hero-date,
+    .scroll-indicator {
+
+        opacity: 1;
+
+        transform: none;
+
+        filter: none;
+
+    }
+
+
     html {
+
         scroll-behavior: auto;
+
     }
 
 }
